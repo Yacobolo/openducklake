@@ -1,0 +1,143 @@
+
+package pages
+
+import "northstar/internal/features/common/layouts"
+
+// --- Component for the left-side catalog/schema browser ---
+templ catalog() {
+	// Pinned Catalog (sidebar within the page). It will scroll independently if its content is too long.
+	<aside class="flex flex-col w-64 bg-base-200 p-4 border-r border-base-300 overflow-y-auto">
+		<h2 class="text-lg font-semibold mb-4">Catalog</h2>
+		<ul class="menu menu-sm">
+			<li>
+				<details open>
+					<summary>public</summary>
+					<ul>
+						<li><a><i class="ri-table-fill"></i> users</a></li>
+						<li><a><i class="ri-table-fill"></i> products</a></li>
+						<li><a><i class="ri-table-fill"></i> orders</a></li>
+						<li><a><i class="ri-table-fill"></i> line_items</a></li>
+						<li><a><i class="ri-table-fill"></i> sessions</a></li>
+					</ul>
+				</details>
+			</li>
+			<li>
+				<details>
+					<summary>analytics</summary>
+					<ul>
+						<li><a><i class="ri-table-fill"></i> daily_sales</a></li>
+						<li><a><i class="ri-table-fill"></i> user_engagement</a></li>
+					</ul>
+				</details>
+			</li>
+		</ul>
+	</aside>
+}
+
+// --- Component for the top action bar ---
+templ actionBar() {
+	// Top bar with more actions, inspired by Databricks
+	<div class="flex-none flex items-center justify-between">
+		<div class="flex items-center gap-2">
+			<button class="btn btn-primary btn-sm">
+				<i class="ri-play-fill"></i>
+				Run
+			</button>
+			<button class="btn btn-sm">Save</button>
+			<div class="dropdown">
+				<div tabindex="0" role="button" class="btn btn-sm">Connection: production-db</div>
+				<ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
+					<li><a>production-db</a></li>
+					<li><a>staging-db</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="flex items-center gap-2">
+			<button class="btn btn-sm btn-ghost">Format SQL</button>
+			<button class="btn btn-sm btn-ghost btn-circle">
+				<i class="ri-history-line"></i>
+			</button>
+		</div>
+	</div>
+}
+
+// --- Component for the SQL query input area ---
+templ queryEditor() {
+	// SQL Query Input Area
+	<div class="flex flex-col bg-base-200 rounded-box h-1/2">
+		<div class="p-2 border-b border-base-300">
+			<span class="text-sm font-semibold p-2">SQL Query</span>
+		</div>
+		<div class="p-2 flex-1">
+			<textarea class="textarea textarea-ghost w-full h-full resize-none font-mono" placeholder="SELECT * FROM users;"></textarea>
+		</div>
+	</div>
+}
+
+// --- Component for the results table pane ---
+templ resultsPane() {
+	// Results Pane with Tabs
+	<div class="flex flex-col bg-base-200 rounded-box h-1/2">
+		<div role="tablist" class="tabs tabs-bordered">
+			<a role="tab" class="tab tab-active">Results</a>
+			<a role="tab" class="tab">Logs</a>
+		</div>
+		<div class="overflow-auto flex-1 p-2">
+			<table class="table table-zebra table-sm w-full">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Name</th>
+						<th>Email</th>
+						<th>Joined At</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th>1</th>
+						<td>Cy Ganderton</td>
+						<td>cy.ganderton@example.com</td>
+						<td>2024-01-15</td>
+					</tr>
+					<tr>
+						<th>2</th>
+						<td>Hart Lumm</td>
+						<td>hart.lumm@example.com</td>
+						<td>2024-02-20</td>
+					</tr>
+					<tr>
+						<th>3</th>
+						<td>Brice Swyre</td>
+						<td>brice.swyre@example.com</td>
+						<td>2024-03-10</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+}
+
+// --- Main Page Component ---
+templ EditorPage() {
+	@layouts.AppShell("SQL Editor") {
+		// Main container for the editor.
+		<div class="flex h-full overflow-hidden">
+			@catalog()
+			// Main content area
+			<div class="flex flex-col flex-1 p-4 gap-4 overflow-y-auto">
+				@actionBar()
+				// Resizable panes container
+				<div class="flex-1 flex flex-col gap-2 min-h-[600px]">
+					@queryEditor()
+					// Resizer handle
+					<div class="flex-none h-2 cursor-row-resize flex items-center justify-center">
+						<div class="w-12 h-1 bg-base-300 rounded-full"></div>
+					</div>
+					@resultsPane()
+				</div>
+			</div>
+		</div>
+		// Add Remixicon for icons
+		<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+	}
+}
